@@ -166,12 +166,7 @@ def generate_event_name():
     return (
         f"Star Trek Sealed #{next_id:03d}"
     )
-def clear_form_test():
 
-    st.session_state.pool_text = ""
-    st.session_state.draftsim_text = ""
-    st.session_state.player_text = ""
-    st.session_state.notes = ""
 # --------------------------------------------------
 # UI
 # --------------------------------------------------
@@ -289,13 +284,6 @@ if st.button(
 # --------------------------------------------------
 # SAVE EVENT
 # --------------------------------------------------
-if st.button(
-    "Clear Form"
-):
-    st.write("CLEAR BUTTON PRESSED")
-    clear_form_test()
-
-    st.rerun()
 
 if st.button(
     "Save Event"
