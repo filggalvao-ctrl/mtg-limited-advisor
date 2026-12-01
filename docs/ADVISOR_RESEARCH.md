@@ -257,6 +257,54 @@ They are neither automatic inclusions nor automatic cuts.
 
 # Active Research
 
+## Astute Terraformer
+
+Seen: 30
+
+Played: 14
+
+Play Rate: 46.7%
+
+Observed Mechanic
+
+Land Diversity
+
+Oracle Evidence
+
+The card's activated ability becomes cheaper based on the number of differently named lands controlled.
+
+Companion Analysis
+
+Most common companions:
+
+- Unexplored Territory (9)
+- Ferenginar (8)
+- Xindi Surveyors (8)
+- Common Goal (7)
+- Temporal Conqueror (6)
+
+Observed Pattern
+
+Successful decks playing Astute Terraformer frequently contain:
+
+- multiple named lands
+- land diversity payoffs
+- land diversity enablers
+
+Current Hypothesis
+
+Astute Terraformer is not a generic green creature.
+
+Astute Terraformer appears to function primarily as a Land Diversity support/payoff card.
+
+Status
+
+Hypothesis Active
+
+Confidence
+
+Medium
+
 These investigations are ongoing.
 
 No conclusions have been reached.
