@@ -292,7 +292,7 @@ if st.button(
 if st.button(
     "Clear Form"
 ):
-
+    st.write("CLEAR BUTTON PRESSED")
     clear_form()
 
     st.rerun()
