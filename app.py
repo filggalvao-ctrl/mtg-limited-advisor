@@ -166,12 +166,12 @@ def generate_event_name():
     return (
         f"Star Trek Sealed #{next_id:03d}"
     )
-    def clear_form_test():
+def clear_form_test():
 
-        st.session_state.pool_text = ""
-        st.session_state.draftsim_text = ""
-        st.session_state.player_text = ""
-        st.session_state.notes = ""
+    st.session_state.pool_text = ""
+    st.session_state.draftsim_text = ""
+    st.session_state.player_text = ""
+    st.session_state.notes = ""
 # --------------------------------------------------
 # UI
 # --------------------------------------------------
