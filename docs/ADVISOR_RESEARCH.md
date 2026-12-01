@@ -7,61 +7,43 @@ Last Updated: 2026-12-01
 
 # Dataset Overview
 
-Current Dataset:
+Current Dataset
 
-- 61 Trophy Sealed Events
-- 3173 deck list records
+- Trophy Events: 61
+- Deck List Records: 3173
 - Source: 17Lands Trophy Decks
 - Format: Star Trek (TRK)
 
-Philosophy:
+Purpose
 
-These events are not random ladder decks.
+Discover repeatable deckbuilding patterns from successful players.
 
-The dataset contains decks that achieved:
+The goal is not to identify strong cards.
 
-- 7-0
-- 7-1
+The goal is to identify:
 
-The objective is not to learn what players play.
-
-The objective is to learn what successful players play.
+- cards almost always played
+- cards frequently omitted
+- cards requiring support
+- cards requiring specific archetypes
+- cards Draftsim may overvalue or undervalue
 
 ---
 
-# Interpretation Framework
+# Methodology
 
-## Metrics
+Definitions
 
-### Seen
+Seen
 
 Number of trophy pools where a card appeared.
 
-Example:
-
-Seen = 30
-
-The card appeared in 30 different trophy pools.
-
----
-
-### Played
+Played
 
 Number of trophy decks where the card was included.
 
-Example:
+Play Rate
 
-Played = 20
-
-The card was used in 20 different trophy decks.
-
----
-
-### Play Rate
-
-Formula:
-
-Play Rate =
 Played / Seen
 
 Example:
@@ -74,91 +56,127 @@ Play Rate = 75%
 
 ---
 
-# Card Categories
+# Card Classification Framework
 
-## High Inclusion Rate Cards
+## High Inclusion Rate
 
-Definition:
+Play Rate >= 80%
 
-Cards that successful players almost always play when available.
+Interpretation:
 
-Typical threshold:
+Players almost always include the card when available.
 
-Play Rate ≥ 80%
+Potential Categories:
 
-These are potential:
-
-- Auto Includes
-- Format Staples
-- Build Around Bombs
-
-Further validation required as dataset grows.
+- Auto Include
+- Build Around Bomb
+- Format Staple
 
 ---
 
-## Usually Played Cards
-
-Definition:
-
-Cards that successful players frequently include.
-
-Typical threshold:
+## Usually Played
 
 Play Rate 60% - 79%
 
-These often represent:
+Interpretation:
 
-- Strong role players
-- Efficient removal
-- High quality creatures
-- Reliable support cards
+Strong card.
+
+Commonly included.
+
+May still require context.
 
 ---
 
-## Context Dependent Cards
-
-Definition:
-
-Cards that appear regularly but are only played in certain decks.
-
-Typical threshold:
+## Context Dependent
 
 Play Rate 40% - 59%
 
-These are currently the most interesting cards for future Advisor development.
+Interpretation:
 
-Potential reasons:
+Card strength appears dependent on:
 
-- Archetype dependency
-- Synergy requirements
-- Color requirements
-- Splash considerations
-- Support packages
+- archetype
+- support
+- mana base
+- synergy package
+
+These cards are primary Advisor research targets.
 
 ---
 
-## Rarely Played Cards
-
-Definition:
-
-Cards available in many pools but seldom used.
-
-Typical threshold:
+## Rarely Played
 
 Play Rate < 40%
 
-Potential interpretations:
+Interpretation:
 
-- Weak sealed cards
-- Narrow archetype cards
-- Cards requiring heavy support
-- Cards overrated by raw statistics
+Often excluded.
+
+Potential causes:
+
+- weak sealed performance
+- support requirements
+- archetype restrictions
+
+---
+
+# Validated Observations
+
+The following observations have been directly tested against the dataset.
+
+No assumptions.
+
+No theory.
+
+Only confirmed evidence.
+
+---
+
+## First Contact
+
+Current Dataset
+
+Seen: 10
+
+Played: 10
+
+Play Rate: 100%
+
+Validation
+
+Query executed:
+
+Find pools where:
+
+- First Contact appeared
+- First Contact was NOT included
+
+Result:
+
+0 rows returned.
+
+Interpretation:
+
+Every trophy player included First Contact when available.
+
+Current Status:
+
+Validated Observation
+
+Confidence:
+
+Medium
+
+Reason:
+
+Observed behaviour is perfect (10/10).
+
+Sample still relatively small.
 
 ---
 
 # High Inclusion Rate Cards
-
-## Strong Evidence
 
 | Card | Seen | Played | Rate |
 |--------|--------:|--------:|--------:|
@@ -192,8 +210,8 @@ Potential interpretations:
 | Genesis Effect | 27 | 18 | 66.7 |
 | Boarding Action | 26 | 17 | 65.4 |
 | Temporal Conqueror | 23 | 15 | 65.2 |
-| Risa | 20 | 13 | 65.0 |
 | Orion | 20 | 13 | 65.0 |
+| Risa | 20 | 13 | 65.0 |
 | Hologram Stalker | 11 | 7 | 63.6 |
 | Bajor | 19 | 12 | 63.2 |
 | Malfunctioning Holodeck | 32 | 20 | 62.5 |
@@ -206,11 +224,13 @@ Potential interpretations:
 
 # Context Dependent Cards
 
-## High Priority Research Targets
+These are currently the most important cards for Advisor research.
 
-These cards appear frequently enough to be statistically interesting but are not consistently played.
+They are neither automatic inclusions nor automatic cuts.
 
-They are likely candidates for future Advisor rules.
+---
+
+## Candidate Support Cards
 
 | Card | Seen | Played | Rate |
 |--------|--------:|--------:|--------:|
@@ -218,18 +238,13 @@ They are likely candidates for future Advisor rules.
 | Moopsy | 29 | 17 | 58.6 |
 | Captain Michael Burnham | 14 | 8 | 57.1 |
 | Planetary Patrol | 27 | 15 | 55.6 |
-| Sylvia Tilly, Joy of Discovery | 11 | 6 | 54.5 |
-| U.S.S. Voyager, Lone Wanderer | 11 | 6 | 54.5 |
-| Cloak and Phaser | 11 | 6 | 54.5 |
 | Ferenginar | 21 | 11 | 52.4 |
 | Cantankerous Captain | 32 | 16 | 50.0 |
 | Fugitive Listener | 30 | 15 | 50.0 |
 | Dominion Assault Force | 26 | 13 | 50.0 |
 | Horta | 20 | 10 | 50.0 |
-| Artificial Anomaly | 10 | 5 | 50.0 |
 | Astute Terraformer | 30 | 14 | 46.7 |
 | Commander Raffi Musiker | 15 | 7 | 46.7 |
-| Dal R'El, Augment Orphan | 13 | 6 | 46.2 |
 | Ghost of Illyria | 13 | 6 | 46.2 |
 | Cha'DIch Investigator | 24 | 11 | 45.8 |
 | Perils of the Past | 24 | 11 | 45.8 |
@@ -240,141 +255,111 @@ They are likely candidates for future Advisor rules.
 
 ---
 
-# Rarely Played Cards
+# Active Research
 
-## Early Candidates
+These investigations are ongoing.
 
-These cards currently appear to underperform in trophy sealed decks.
-
-Additional data required.
-
-| Card | Seen | Played | Rate |
-|--------|--------:|--------:|--------:|
-| Academy Instructor | 13 | 5 | 38.5 |
-
----
-
-# Research Questions
-
-## First Contact
-
-Current Observation:
-
-Earlier manual analysis suggested First Contact may be close to an auto-include.
-
-Action:
-
-Increase sample size.
-
-Monitor:
-
-- Seen
-- Played
-- Play Rate
+No conclusions have been reached.
 
 ---
 
 ## Pattern Buffer Preservation
 
+Seen: 28
+
+Played: 12
+
+Play Rate: 42.9%
+
+Companion Analysis Executed.
+
 Current Observation:
 
-Seen frequently.
+No strong artifact package detected.
 
-Not regularly played.
+Initial artifact-support hypothesis weakened.
 
-Hypothesis:
+Status:
 
-Requires specific deck support.
-
-Potential factors:
-
-- Artifact density
-- Counter density
-- Tempo shell
+Research Active.
 
 ---
 
 ## Tactical Officer
 
-Current Observation:
+Seen: 29
 
-Seen frequently.
+Played: 12
 
-Only included in approximately 40% of trophy decks.
+Play Rate: 41.4%
 
-Hypothesis:
+Research Goal:
 
-Requires critical mass of artifacts.
+Determine whether artifact density influences inclusion.
+
+Status:
+
+Research Active.
 
 ---
 
 ## Astute Terraformer
 
-Current Observation:
+Seen: 30
 
-Seen in 30 pools.
+Played: 14
 
-Played in only 14 trophy decks.
+Play Rate: 46.7%
 
-Hypothesis:
+Research Goal:
 
-May depend on:
+Determine whether land diversity and splashing influence inclusion.
 
-- Land diversity
-- Splash strategy
-- Color fixing requirements
+Status:
+
+Research Active.
 
 ---
 
 ## Ghost of Illyria
 
-Current Observation:
+Seen: 13
 
-Only played in roughly half of successful decks where available.
+Played: 6
 
-Hypothesis:
+Play Rate: 46.2%
 
-Powerful card.
+Research Goal:
 
-May require:
-
-- White commitment
-- Specific archetype support
-- ETB density
-
----
-
-# Future Advisor Rules
-
-This section remains intentionally empty.
-
-Rules should only move here after statistical validation.
-
-Examples:
-
-- Requires artifact support.
-- Requires dilemma density.
-- Requires ETB density.
-- Usually splashed.
-- Rarely splashed.
-- Strong in specific color pairs.
+Determine whether successful players require stronger white commitment before inclusion.
 
 Status:
 
-No rules confirmed yet.
+Research Active.
+
+---
+
+# Confirmed Rules
+
+None yet.
+
+Rules should only enter this section after:
+
+- statistical verification
+- repeated observation
+- validation query
 
 ---
 
 # Next Milestone
 
-Target Dataset Size:
+Dataset Goal:
 
 100+ Trophy Events
 
-Objectives:
+Primary Objectives:
 
-- Stabilize Play Rate estimates.
-- Expand Seen counts.
-- Identify genuine support dependencies.
-- Compare Draftsim inclusion against Trophy inclusion.
-- Discover the first validated Advisor rule.
+1. Expand Play Rate confidence.
+2. Investigate Context Dependent Cards.
+3. Compare Draftsim and Trophy Player behaviour.
+4. Identify first statistically validated Advisor Rule.
