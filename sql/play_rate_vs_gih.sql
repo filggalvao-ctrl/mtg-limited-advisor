@@ -18,31 +18,17 @@ played_cards AS (
 play_rates AS (
     SELECT
         s.card_name,
-
         s.seen,
-
-        COALESCE(
-            p.played,
-            0
-        ) AS played,
-
+        COALESCE(p.played, 0) AS played,
         ROUND(
             (
-                COALESCE(
-                    p.played,
-                    0
-                )::numeric
+                COALESCE(p.played, 0)::numeric
                 /
-                NULLIF(
-                    s.seen,
-                    0
-                )
+                NULLIF(s.seen, 0)
             ) * 100,
             1
         ) AS play_rate_pct
-
     FROM seen_cards s
-
     LEFT JOIN played_cards p
         ON s.card_name = p.card_name
 )
@@ -50,22 +36,19 @@ play_rates AS (
 SELECT
 
     pr.card_name,
-
     pr.seen,
-
     pr.played,
-
     pr.play_rate_pct,
 
     ROUND(
-        r.gih_wr::numeric,
+        REPLACE(r.gih_wr, '%', '')::numeric,
         1
     ) AS gih_wr,
 
     ROUND(
         pr.play_rate_pct
         -
-        r.gih_wr::numeric,
+        REPLACE(r.gih_wr, '%', '')::numeric,
         1
     ) AS advisor_gap
 
