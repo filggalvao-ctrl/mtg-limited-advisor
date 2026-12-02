@@ -462,6 +462,141 @@ Rules should only enter this section after:
 - validation query
 
 ---
+# High Priority Investigations
+
+## Pattern Buffer Preservation
+
+Seen: 43
+
+Played: 18
+
+Play Rate: 41.9%
+
+GIH WR: 55.9
+
+Advisor Gap: -14.0
+
+Observed Mechanic
+
+Value / Recursion
+
+Oracle Evidence
+
+- Card selection
+- Graveyard setup
+- Creature recursion through Beam Me Up
+
+Companion Analysis
+
+Frequently associated with:
+
+- Fugitive Listener
+- Tenacious Drone
+- Cha'DIch Investigator
+- Genesis Effect
+- In the Pale Moonlight
+
+Current Observation
+
+No strong artifact package detected.
+
+Companion data instead suggests association with slower black value-oriented shells.
+
+Current Hypothesis
+
+The card generates card quality and recursion value but does not affect board state.
+
+Trophy players appear to prioritise cards that impact combat, removal or mana development.
+
+Status
+
+Hypothesis Active
+
+Confidence
+
+Medium
+
+## Tactical Officer
+Gap: -14.4
+
+## Command Decision
+Gap: -15.4
+
+## Cha'DIch Investigator
+Gap: -17.9
+
+## Oberth-Class Starship
+Gap: -20.1
+
+## Cybernetic Specialist
+
+Seen: 40
+
+Played: 13
+
+Play Rate: 32.5%
+
+GIH WR: 53.7
+
+Advisor Gap: -21.2
+
+Observed Mechanic
+
+Surveil / Graveyard Recycling
+
+Companion Analysis
+
+No clear artifact package detected.
+
+No clear Borg package detected.
+
+Current Observation
+
+Successful players frequently omit the card despite positive GIH WR.
+
+Current Hypothesis
+
+The card provides card-selection utility but contributes little to the board state, removal suite, mana development or win conditions.
+
+This may cause trophy players to prioritise higher-impact cards.
+
+Status
+
+Hypothesis Active
+
+Confidence
+
+Medium
+
+# Future Metrics
+
+## Play Rate
+
+Played / Seen
+
+Current Metric
+
+---
+
+## Eligible Play Rate
+
+Played / Eligible Decks
+
+Planned Metric
+
+Purpose
+
+Distinguish:
+
+- weak card
+
+from
+
+- strong card in weak colours
+
+Status
+
+Not Yet Implemented
 
 # Next Milestone
 
