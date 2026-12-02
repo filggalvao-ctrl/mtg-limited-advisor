@@ -133,46 +133,33 @@ Only confirmed evidence.
 
 ---
 
+# Invalidated Observations
+
 ## First Contact
 
+Previous Dataset
+
 Seen: 10
-
 Played: 10
-
 Play Rate: 100%
 
-Validation
+Updated Dataset
 
-Query executed:
+Seen: 39
+Played: 18
+Play Rate: 46.2%
 
-Find pools where:
+Outcome
 
-- First Contact appeared
-- First Contact was NOT included
+Original Auto-Include hypothesis invalidated.
 
-Result
+Lesson
 
-0 rows returned.
-
-Interpretation
-
-Every trophy player included First Contact when available.
+Small samples can create misleading conclusions.
 
 Status
 
-Validated Observation
-
-Confidence
-
-Medium
-
-Reason
-
-Observed behaviour is perfect (10/10).
-
-Sample remains relatively small.
-
----
+Closed Investigation
 
 # Emerging Mechanics
 
