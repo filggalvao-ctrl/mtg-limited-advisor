@@ -1,7 +1,7 @@
 # MTG Limited Advisor
 # ADVISOR_RESEARCH.md
 
-Last Updated: 2026-12-01
+Last Updated: 2026-12-02
 
 ---
 
@@ -60,13 +60,13 @@ Play Rate = 75%
 
 ## High Inclusion Rate
 
-Play Rate >= 80%
+Play Rate ≥ 80%
 
-Interpretation:
+Interpretation
 
 Players almost always include the card when available.
 
-Potential Categories:
+Potential Categories
 
 - Auto Include
 - Build Around Bomb
@@ -78,7 +78,7 @@ Potential Categories:
 
 Play Rate 60% - 79%
 
-Interpretation:
+Interpretation
 
 Strong card.
 
@@ -92,7 +92,7 @@ May still require context.
 
 Play Rate 40% - 59%
 
-Interpretation:
+Interpretation
 
 Card strength appears dependent on:
 
@@ -109,7 +109,7 @@ These cards are primary Advisor research targets.
 
 Play Rate < 40%
 
-Interpretation:
+Interpretation
 
 Often excluded.
 
@@ -135,8 +135,6 @@ Only confirmed evidence.
 
 ## First Contact
 
-Current Dataset
-
 Seen: 10
 
 Played: 10
@@ -152,27 +150,70 @@ Find pools where:
 - First Contact appeared
 - First Contact was NOT included
 
-Result:
+Result
 
 0 rows returned.
 
-Interpretation:
+Interpretation
 
 Every trophy player included First Contact when available.
 
-Current Status:
+Status
 
 Validated Observation
 
-Confidence:
+Confidence
 
 Medium
 
-Reason:
+Reason
 
 Observed behaviour is perfect (10/10).
 
-Sample still relatively small.
+Sample remains relatively small.
+
+---
+
+# Emerging Mechanics
+
+Mechanics observed across multiple independent investigations.
+
+These are not yet Advisor Rules.
+
+---
+
+## Land Diversity
+
+Evidence
+
+Observed independently during investigation of:
+
+- Astute Terraformer
+- Class-F Shuttlecraft
+
+Common Companion Cards
+
+- Unexplored Territory
+- Ferenginar
+- Common Goal
+- Xenobotanist
+- Xindi Surveyors
+
+Interpretation
+
+Successful trophy decks frequently combine:
+
+- named lands
+- color fixing
+- land diversity payoffs
+
+Status
+
+Emerging Pattern
+
+Confidence
+
+Medium
 
 ---
 
@@ -228,10 +269,6 @@ These are currently the most important cards for Advisor research.
 
 They are neither automatic inclusions nor automatic cuts.
 
----
-
-## Candidate Support Cards
-
 | Card | Seen | Played | Rate |
 |--------|--------:|--------:|--------:|
 | Qo'noS | 17 | 10 | 58.8 |
@@ -267,11 +304,7 @@ Play Rate: 46.7%
 
 Observed Mechanic
 
-Land Diversity
-
-Oracle Evidence
-
-The card's activated ability becomes cheaper based on the number of differently named lands controlled.
+Land Diversity Payoff
 
 Companion Analysis
 
@@ -285,17 +318,15 @@ Most common companions:
 
 Observed Pattern
 
-Successful decks playing Astute Terraformer frequently contain:
+Frequently associated with:
 
-- multiple named lands
-- land diversity payoffs
-- land diversity enablers
+- named lands
+- color fixing
+- land diversity support cards
 
 Current Hypothesis
 
-Astute Terraformer is not a generic green creature.
-
-Astute Terraformer appears to function primarily as a Land Diversity support/payoff card.
+Astute Terraformer is primarily a Land Diversity payoff card.
 
 Status
 
@@ -305,9 +336,47 @@ Confidence
 
 Medium
 
-These investigations are ongoing.
+---
 
-No conclusions have been reached.
+## Class-F Shuttlecraft
+
+Seen: 29
+
+Played: 20
+
+Play Rate: 69.0%
+
+Observed Roles
+
+- Mana Fixing
+- Mana Ramp
+- Late Game Threat
+
+Companion Analysis
+
+Frequently appears with:
+
+- Common Goal
+- Xenobotanist
+- Xindi Surveyors
+- Ferenginar
+- Unexplored Territory
+
+Observed Pattern
+
+Frequently present in successful multicolor and land-diversity decks.
+
+Current Hypothesis
+
+Class-F Shuttlecraft functions primarily as a land-diversity support and fixing card rather than an artifact synergy card.
+
+Status
+
+Hypothesis Active
+
+Confidence
+
+Medium
 
 ---
 
@@ -319,17 +388,19 @@ Played: 12
 
 Play Rate: 42.9%
 
-Companion Analysis Executed.
-
-Current Observation:
+Current Observation
 
 No strong artifact package detected.
 
 Initial artifact-support hypothesis weakened.
 
-Status:
+Status
 
-Research Active.
+Research Active
+
+Confidence
+
+Low
 
 ---
 
@@ -341,31 +412,23 @@ Played: 12
 
 Play Rate: 41.4%
 
-Research Goal:
+Observed Mechanic
 
-Determine whether artifact density influences inclusion.
+Power Matters
 
-Status:
+Current Observation
 
-Research Active.
+No clear Officer tribal package identified.
 
----
+Current evidence suggests the card performs best in decks capable of regularly attacking with significant board power.
 
-## Astute Terraformer
+Status
 
-Seen: 30
+Hypothesis Active
 
-Played: 14
+Confidence
 
-Play Rate: 46.7%
-
-Research Goal:
-
-Determine whether land diversity and splashing influence inclusion.
-
-Status:
-
-Research Active.
+Low
 
 ---
 
@@ -377,13 +440,27 @@ Played: 6
 
 Play Rate: 46.2%
 
-Research Goal:
+Observed Mechanic
 
-Determine whether successful players require stronger white commitment before inclusion.
+Blink / ETB Reuse
 
-Status:
+Companion Analysis
 
-Research Active.
+No clear companion package identified.
+
+Current Observation
+
+Successful players appear divided on inclusion.
+
+Current data does not reveal a consistent support package.
+
+Status
+
+Research Active
+
+Confidence
+
+Low
 
 ---
 
@@ -401,11 +478,11 @@ Rules should only enter this section after:
 
 # Next Milestone
 
-Dataset Goal:
+Dataset Goal
 
 100+ Trophy Events
 
-Primary Objectives:
+Objectives
 
 1. Expand Play Rate confidence.
 2. Investigate Context Dependent Cards.
