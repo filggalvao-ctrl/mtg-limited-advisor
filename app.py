@@ -364,27 +364,74 @@ with right_tag:
                 st.rerun()
 
 with st.expander("Criar nova Role / Sub-role / Mecânica na tabela mestre (sem SQL)"):
-    with st.form("create_master_tag_form"):
-        new_label = st.text_input("Nome visível (ex.: Exile Removal, Klingon Tribal)")
-        new_code = st.text_input("Código (opcional — gera automático se vazio)")
-        c_s, c_c, c_p = st.columns(3)
-        new_scope = c_s.selectbox("Scope", ["EVERGREEN", "SET"])
-        new_cat = c_c.selectbox("Categoria", ["SUB_ROLE", "MECHANIC", "ROLE", "TRIBAL"])
-        new_parent = c_p.selectbox("Parent Role (se SUB_ROLE)", ["— Nenhum —"] + list(role_map.keys()))
-        new_desc = st.text_input("Descrição curta")
-        if st.form_submit_button("Criar na tabela mestre"):
-            if not new_label.strip():
-                st.error("Indica o nome visível.")
-            else:
-                raw_code = new_code.strip() or f"{new_cat}_{new_label}"
-                saved_code = create_master_tag(
-                    code=raw_code,
-                    label=new_label,
-                    scope=new_scope,
-                    set_code=active_set if new_scope == "SET" else None,
-                    category=new_cat,
-                    parent_code=role_map.get(new_parent),
-                    description=new_desc,
-                )
-                st.success(f"Tag '{saved_code}' criada/atualizada em advisor_tags.")
-                st.rerun()
+    new_label = st.text_input("Nome visível (ex.: Conditional Removal, Land Diversity)", key="new_tag_label")
+    new_code = st.text_input("Código (opcional — gera automático se vazio)", key="new_tag_code")
+
+    c_cat, c_scope, c_parent = st.columns(3)
+    new_cat = c_cat.selectbox(
+        "Categoria",
+        ["SUB_ROLE", "MECHANIC", "TRIBAL", "ROLE"],
+        key="new_tag_cat",
+    )
+    default_scope_idx = 1 if new_cat in ("MECHANIC", "TRIBAL") else 0
+    new_scope = c_scope.selectbox(
+        "Scope",
+        ["EVERGREEN", "SET"],
+        index=default_scope_idx,
+        key="new_tag_scope",
+    )
+
+    if new_cat == "SUB_ROLE":
+        parent_options = ["— Nenhum —"] + list(role_map.keys())
+        new_parent_lbl = c_parent.selectbox("Parent Role (obrigatório p/ Sub-role)", parent_options, key="new_tag_parent")
+        new_parent_code = role_map.get(new_parent_lbl)
+    else:
+        c_parent.caption("Parent Role aplica-se apenas a SUB_ROLE.")
+        new_parent_code = None
+
+    new_desc = st.text_input("Descrição curta / regra de decisão", key="new_tag_desc")
+
+    st.markdown("**Já existentes nesta categoria / parent role (verifica antes de criar):**")
+    existing_matches = [
+        t for t in master_tags
+        if t.get("category") == new_cat
+        and (new_cat != "SUB_ROLE" or not new_parent_code or t.get("parent_code") == new_parent_code)
+    ]
+    if existing_matches:
+        st.dataframe(
+            [
+                {
+                    "Código": t.get("code"),
+                    "Nome": t.get("label"),
+                    "Scope": t.get("scope"),
+                    "Set": t.get("set_code") or "—",
+                    "Parent": t.get("parent_code") or "—",
+                    "Descrição": t.get("description") or "",
+                }
+                for t in existing_matches
+            ],
+            use_container_width=True,
+            hide_index=True,
+        )
+        st.caption("Não chega nenhuma destas? Se sim, confirma os detalhes e cria em baixo.")
+    else:
+        st.caption("Ainda não existem tags registadas para esta seleção.")
+
+    if st.button("Tenho a certeza — criar na tabela mestre", key="btn_create_master_tag"):
+        if not new_label.strip():
+            st.error("Indica o nome visível.")
+        elif new_cat == "SUB_ROLE" and not new_parent_code:
+            st.error("Para criar uma SUB_ROLE, escolhe primeiro o Parent Role.")
+        else:
+            raw_code = new_code.strip() or f"{new_cat}_{new_label}"
+            saved_code = create_master_tag(
+                code=raw_code,
+                label=new_label,
+                scope=new_scope,
+                set_code=active_set if new_scope == "SET" else None,
+                category=new_cat,
+                parent_code=new_parent_code,
+                description=new_desc,
+            )
+            st.success(f"Tag '{saved_code}' criada/atualizada em advisor_tags.")
+            st.rerun()
